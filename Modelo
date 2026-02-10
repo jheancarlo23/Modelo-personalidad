@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Modelos de Personalidad</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-bg: #ecf0f1;
+            --text-color: #333;
+            --white: #ffffff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            background-color: var(--white);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px; /* Ensures table doesn't squash too much */
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9em;
+            position: sticky;
+            top: 0;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Column Specific Styles */
+        .col-model {
+            font-weight: bold;
+            color: var(--accent-color);
+            width: 12%;
+            background-color: #fcfcfc;
+            font-size: 1.1em;
+            border-right: 2px solid #ecf0f1;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .col-authors {
+            width: 18%;
+        }
+
+        .col-fundamentals {
+            width: 25%;
+        }
+
+        .col-triad {
+            width: 20%;
+        }
+
+        .col-pertinence {
+            width: 25%;
+        }
+
+        /* Internal Styling for Cells */
+        .author-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Increased gap for images */
+        }
+
+        .author-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95em;
+        }
+
+        /* Estilos actualizados para las imágenes reales */
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+            background-color: #f0f0f0;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 5px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+
+        .quote-box {
+            background-color: #f1f8ff;
+            border-left: 4px solid var(--accent-color);
+            padding: 10px;
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .badge-bio { background-color: #e8f6f3; color: #1abc9c; border: 1px solid #1abc9c; }
+        .badge-social { background-color: #fef5e7; color: #f39c12; border: 1px solid #f39c12; }
+        .badge-integrated { background-color: #e8f4fc; color: #3498db; border: 1px solid #3498db; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            
+            tr { 
+                margin-bottom: 20px; 
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                background: white;
+            }
+            
+            td {
+                border: none;
+                position: relative;
+                padding-left: 20px;
+                border-bottom: 1px solid #eee;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            .col-model {
+                width: 100%;
+                background-color: var(--primary-color);
+                color: white;
+                text-align: left;
+                padding: 10px 20px;
+                border-radius: 8px 8px 0 0;
+                border-right: none;
+            }
+
+            .col-authors, .col-fundamentals, .col-triad, .col-pertinence {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modelos de Personalidad</h1>
+        <p class="subtitle">Tabla comparativa basada en la triada Bio-Psico-Social</p>
+    </header>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-model">Modelo</th>
+                    <th class="col-authors">Autores Representativos</th>
+                    <th class="col-fundamentals">Fundamentos Centrales</th>
+                    <th class="col-triad">Prioridad en la Triada</th>
+                    <th class="col-pertinence">Pertinencia del Modelo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- MODELO INTERNALISTA -->
+                <tr>
+                    <td class="col-model">INTERNALISTA</td>
+                    <td class="col-authors">
+                        <ul class="author-list">
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg/220px-Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg" alt="Sigmund Freud" class="author-img">
+                                <span>Sigmund Freud</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Hans.Eysenck.jpg/500px-Hans.Eysenck.jpg" alt="Hans Eysenck" class="author-img">
+                                <span>Hans Eysenck</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Raymond_Cattell.jpg/243px-Raymond_Cattell.jpg" alt="Raymond Cattell" class="author-img">
+                                <span>Raymond Cattell</span>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="col-fundamentals">
+                        <span class="section-title">Definición</span>
+                        <p>La conducta está fundamentalmente determinada por factores personales (variables internas) del individuo.</p>
+                        
+                        <span class="section-title">Postulados</span>
+                        <ul>
+                            <li>La conducta es consistente (se mantiene en distintas situaciones) y estable (perdura en el tiempo).</li>
+                            <li>Se utilizan variables como rasgos, instintos o disposiciones.</li>
+                            <li>La predicción de la conducta se hace conociendo las variables internas, no el entorno.</li>
+                        </ul>
+                    </td>
+                    <td class="col-triad">
+                        <span class="badge badge-bio">Biológico - Psicológico</span>
+                        <p><strong>Prioridad:</strong> Componentes Biológicos y Psicológicos (Bio-Psico).</p>
+                        <p>Este modelo relega el entorno social a un segundo plano, considerándolo solo un escenario. Prioriza lo que el individuo "trae consigo".</p>
+                        <p><strong>Explicación:</strong> Se asume que la persona actúa impulsada por fuerzas internas, ya sean conflictos psíquicos (psicoanálisis) o estructuras biológicas heredadas (rasgos). El ambiente tiene poco peso para cambiar la esencia de la persona.</p>
+                        <div class="quote-box">
+                            "Según Bermúdez (2012), en este modelo 'la conducta de los individuos es altamente consistente... y estable... Si la conducta es función de las variables personales, conocidas éstas, podrán hacerse predicciones válidas del comportamiento de los individuos' (p. 28)."
+                        </div>
+                    </td>
+                    <td class="col-pertinence">
+                        <span class="section-title">Argumento</span>
+                        <p>Este modelo es pertinente porque nos permite entender la identidad y lo que nos hace únicos. Sin el enfoque internalista, no podríamos hablar de temperamento ni realizar diagnósticos clínicos estables. Es fundamental para entender por qué, ante una crisis social igual para todos, algunas personas mantienen la calma y otras no; la respuesta está en su estructura interna (rasgos y biología).</p>
+                    </td>
+                </tr>
+
+                <!-- MODELO SITUACIONISTA -->
+                <tr>
+                    <td class="col-model">SITUACIONISTA</td>
+                    <td class="col-authors">
+                        <ul class="author-list">
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/B.F._Skinner_at_Harvard_circa_1950_%28cropped%29.jpg/250px-B.F._Skinner_at_Harvard_circa_1950_%28cropped%29.jpg" alt="B.F. Skinner" class="author-img">
+                                <span>B.F. Skinner</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/John-B-Watson.jpg" alt="John B. Watson" class="author-img">
+                                <span>John B. Watson</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://www.socialpsychology.org/thumb/6172/0/md.jpg" alt="Walter Mischel" class="author-img">
+                                <span>Walter Mischel</span>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="col-fundamentals">
+                        <span class="section-title">Definición</span>
+                        <p>La conducta está determinada por las características del ambiente o la situación en la que esta tiene lugar.</p>
+                        
+                        <span class="section-title">Postulados</span>
+                        <ul>
+                            <li>La personalidad es la suma de repertorios de conducta aprendida.</li>
+                            <li>Énfasis en el estudio de la conducta como unidad de análisis.</li>
+                            <li>La conducta es "específica"; cambia si cambia la situación (especificidad situacional).</li>
+                        </ul>
+                    </td>
+                    <td class="col-triad">
+                        <span class="badge badge-social">Social - Ambiental</span>
+                        <p><strong>Prioridad:</strong> Componente del Entorno Social (Social-Ambiental).</p>
+                        <p>Este modelo rompe con la idea de "rasgos internos" y prioriza la presión externa, las normas y el aprendizaje cultural.</p>
+                        <p><strong>Explicación:</strong> Se considera que no existe una "personalidad" interna que dirija la acción, sino que somos reactivos a los estímulos. Lo biológico es solo el sustrato físico, pero lo que define "quiénes somos" es cómo nos ha moldeado el entorno social y las consecuencias (premios/castigos) de nuestras acciones.</p>
+                        <div class="quote-box">
+                            "Bermúdez (2012) señala que aquí 'las causas de la conducta son externas al individuo... la conducta es aprendida... [se hace] énfasis en el estudio de la conducta como unidad de análisis' (pp. 31-32)."
+                        </div>
+                    </td>
+                    <td class="col-pertinence">
+                        <span class="section-title">Argumento</span>
+                        <p>Su pertinencia radica en su capacidad para explicar el cambio y la adaptación. Nos enseña que no estamos condenados por nuestra genética, sino que podemos aprender nuevas formas de ser si cambiamos nuestro entorno o las consecuencias sociales. Es crucial para las terapias de modificación de conducta y para entender cómo la cultura y la educación moldean al individuo.</p>
+                    </td>
+                </tr>
+
+                <!-- MODELO INTERACCIONISTA -->
+                <tr>
+                    <td class="col-model">INTERACCIONISTA</td>
+                    <td class="col-authors">
+                        <ul class="author-list">
+                            <li class="author-item">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Albert_Bandura_Psychologist.jpg" alt="Albert Bandura" class="author-img">
+                                <span>Albert Bandura</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIgzR87m5fWaQZ3fexGX24pSc293MWXG6qB00OWhwmKZRDF0J_tnW9RkHkZ3YeKUyrhN5wa-b4nL0cBTJHHdc3KSUmbReUUbLadeQDH64Tfumo7yLZV7GvH5H0RwlRg49o5wew4WXVIpA9/s1600/rotter.jpg" alt="Julian Rotter" class="author-img">
+                                <span>Julian Rotter</span>
+                            </li>
+                            <li class="author-item">
+                                <img src="https://www.researchgate.net/profile/Lars-Gunnar-Lundh/publication/323791066/figure/fig1/AS:614267636162571@1523464225636/figure-fig1_Q320.jpg" alt="David Magnusson" class="author-img">
+                                <span>David Magnusson</span>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="col-fundamentals">
+                        <span class="section-title">Definición</span>
+                        <p>La conducta y la personalidad se explican por la interacción bidireccional entre el sujeto y la situación.</p>
+                        
+                        <span class="section-title">Postulados</span>
+                        <ul>
+                            <li>El individuo es un agente activo que interpreta la situación.</li>
+                            <li>Importancia de los factores cognitivos (pensamientos, expectativas).</li>
+                            <li>La situación no es solo física, sino su "significado psicológico".</li>
+                        </ul>
+                    </td>
+                    <td class="col-triad">
+                        <span class="badge badge-integrated">Bio - Psico - Social</span>
+                        <p><strong>Prioridad:</strong> Integración de la Triada (Bio-Psico-Social).</p>
+                        <p>Es el modelo más holístico, ya que une la base biológica y psicológica del sujeto con las demandas del entorno social.</p>
+                        <p><strong>Explicación:</strong> Prioriza el proceso psicológico de interpretación. No importa solo qué ocurre en el entorno social, ni solo qué genética tengo, sino cómo mi mente (psico) procesa esa señal social. El entorno afecta al sujeto, pero el sujeto también elige y modifica su entorno social.</p>
+                        <div class="quote-box">
+                            "Según Bermúdez (2012), en este modelo 'la conducta viene determinada por un proceso continuo de interacción multidireccional entre el individuo y la situación... el individuo es un agente intencional y activo' (p. 34)."
+                        </div>
+                    </td>
+                    <td class="col-pertinence">
+                        <span class="section-title">Argumento</span>
+                        <p>Es el modelo más pertinente y actual para la psicología científica porque supera el reduccionismo. Explica la realidad humana con mayor precisión: somos seres biológicos con tendencias estables, pero que nos adaptamos flexiblemente al entorno social. Permite entender paradojas, como por qué una persona puede ser tímida en el trabajo (rol social) pero extrovertida con su familia, integrando así la coherencia interna con la demanda externa.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
